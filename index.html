@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffccd5, #ffe6eb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(28px, 6vw, 42px);
+            color: #d6336c;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .buttons {
+            margin-top: 25px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 12px 28px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+        }
+
+        #heart {
+            font-size: 90px;
+            margin-top: 20px;
+            display: none;
+            animation: pop 0.6s ease forwards;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes pop {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 0; }
+            to { transform: translateY(-10vh); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Will you be my Valentine? 💕</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+        </div>
+    </div>
+
+    <button id="noBtn">No</button>
+
+    <div id="heart">❤️</div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const question = document.getElementById("question");
+        const heart = document.getElementById("heart");
+
+        let yesScale = 1;
+
+        function moveNoButton() {
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+
+            // Grow the YES button
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        // Desktop
+        noBtn.addEventListener("mouseenter", moveNoButton);
+
+        // Mobile
+        noBtn.addEventListener("touchstart", moveNoButton);
+
+        // Initial position
+        moveNoButton();
+
+        yesBtn.addEventListener("click", () => {
+            question.innerText = "Yay! Happy Valentine’s, I love you! 💖";
+            heart.style.display = "block";
+            yesBtn.style.display = "none";
+            noBtn.style.display = "none";
+            createHearts();
+        });
+
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const h = document.createElement("div");
+                h.classList.add("floating-heart");
+                h.innerText = "❤️";
+                h.style.left = Math.random() * 100 + "vw";
+                h.style.animationDuration = 3 + Math.random() * 3 + "s";
+                document.body.appendChild(h);
+
+                setTimeout(() => h.remove(), 6000);
+            }
+        }
+    </script>
+
+</body>
+</html>
